@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-07",
+  "headline": "示例：判机会但没写催化剂和证伪条件",
+  "summary": "这个夹具故意在判机会时留空 catalysts 和 falsifiers，渲染器必须非零退出。",
+  "lookbackDays": 7,
+  "triggerEvent": {
+    "text": "示例：某行业出现一轮情绪性回调。",
+    "date": "2026-12-04",
+    "refs": ["s1"]
+  },
+  "crisisType": {
+    "primary": "杀估值",
+    "secondary": null,
+    "note": "示例：看起来是情绪性回调。"
+  },
+  "pessimism": {
+    "level": 2,
+    "label": "悲观未消化",
+    "signals": [
+      {"name": "板块回撤", "value": "示例：近 10 日回撤约 8%", "reading": "未消化", "refs": ["s1"]}
+    ],
+    "note": "示例：情绪还在，但缺少催化剂。"
+  },
+  "exposures": [
+    {"id": "E1", "chain": "情绪回调 → 估值压缩 → 相关公司", "direction": "不确定", "type": "直接受影响", "refs": ["s1"]}
+  ],
+  "opportunity": {
+    "logicIntact": true,
+    "viewCanChange": true,
+    "imagination": [
+      {"point": "示例：有一个想象空间，但没写催化剂。", "refs": ["s1"]}
+    ],
+    "unfalsifiableWindow": "示例：没有可验证的窗口。",
+    "catalysts": [],
+    "falsifiers": []
+  },
+  "stocks": [
+    {
+      "name": "示例公司丙",
+      "code": "000002",
+      "business": "示例业务。",
+      "position": "示例位置。",
+      "resonant": "示例敞口。",
+      "parallel": "示例并行敞口。",
+      "exposureIds": ["E1"],
+      "refs": ["s1"],
+      "pitch": "示例：这个夹具不应该通过。",
+      "risk": "示例：没有催化剂，便宜也可能长期便宜。"
+    }
+  ],
+  "verdict": "机会",
+  "positionNote": "示例：这个夹具必须失败。",
+  "reviewDate": "2027-01-31",
+  "sources": [
+    {"id": "s1", "title": "示例：情绪性回调", "publisher": "示例机构", "date": "2026-12-04", "detail": "字段示例，非真实来源"}
+  ],
+  "note": "必失败夹具：机会缺 catalysts/falsifiers。"
+}

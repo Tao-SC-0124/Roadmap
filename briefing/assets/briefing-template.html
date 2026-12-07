@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="industry-card-version" content="briefing-1.0">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>今日要闻时间表 · {{DATE}}</title>
+<style>
+:root {
+  color-scheme: light; --paper:#f6f7f3; --white:#fff; --ink:#19312e; --muted:#536763;
+  --line:#dce4de; --green:#185547; --pale:#e8f2ed; --amber:#794916; --gold:#fbefd8;
+  --red:#8c2f1f; --redpale:#fbece7; --blue:#1f4f6b; --bluepale:#e8f0f5;
+  --sans:"Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC",SimSun,serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p {margin:0}
+a {color:var(--green);text-underline-offset:.18em}
+a:focus-visible, summary:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+.frame {width:min(100% - 64px,1080px);margin:auto}
+.mast {background:#122f2a;color:#f3f8f5}
+.mast .frame {min-height:56px;display:flex;align-items:center;gap:12px}
+.mark {display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #85aa9c;border-radius:4px;color:#b5dfce}
+.mark svg {width:15px;height:15px}
+.mast strong {font-weight:650}
+.version {color:#a9cbbe;font:11px ui-monospace,monospace}
+.mast time {margin-left:auto;color:#b8d1c6;font:12px ui-monospace,monospace}
+main {padding:26px 0 40px}
+.news,.section {background:var(--white);border:1px solid var(--line);border-radius:11px}
+.news {border-top:4px solid var(--amber);padding:22px 26px}
+.kicker {color:var(--amber);font-size:12px;font-weight:700;letter-spacing:.04em}
+h1 {font:750 clamp(28px,4.2vw,42px)/1.18 var(--serif);letter-spacing:-.025em;margin:7px 0 10px;text-wrap:balance}
+.summary {max-width:70em;color:#405a53}
+.rule {margin-top:12px;padding-left:11px;border-left:2px solid #c69b61;font-size:13px;color:#6b5638}
+.meta {display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:12px;color:var(--muted)}
+.meta span {background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.section {margin-top:15px;padding:17px 22px}
+.section h2 {font-size:20px;line-height:1.35;margin-bottom:9px;letter-spacing:-.015em}
+.section h2 small {font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.timeline {border-collapse:collapse;text-align:left;width:100%;font-size:13px;table-layout:fixed}
+.timeline th,.timeline td {padding:9px 10px 9px 0;vertical-align:top;border-top:1px solid var(--line)}
+.timeline thead th {color:var(--muted);font-size:12px;padding-block:5px;border-top:0}
+.timeline th:nth-child(1) {width:13%}
+.timeline th:nth-child(2) {width:35%}
+.timeline th:nth-child(3) {width:20%}
+.timeline th:nth-child(4) {width:13%}
+.timeline th:nth-child(5) {width:19%}
+.timeline tr:last-child td {padding-bottom:0}
+.when time {display:block;font:12px/1.4 ui-monospace,monospace;color:var(--ink)}
+.status {display:inline-block;margin-top:4px;border-radius:3px;padding:0 5px;font-size:10px;line-height:1.6}
+.status.done {background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.status.live {background:var(--gold);color:var(--amber)}
+.status.plan {background:var(--pale);color:var(--green);border:1px solid #cfe3d7}
+.ev .plain {display:block;font-size:14.5px;line-height:1.5;font-weight:600}
+.ev .fact {display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.45}
+.scope-chip {display:inline-block;background:var(--bluepale);color:var(--blue);border-radius:3px;padding:1px 6px;font-size:11px;line-height:1.6;margin:0 4px 4px 0}
+.chip {display:inline-block;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:650;line-height:1.6;white-space:nowrap}
+.chip.up {background:var(--pale);color:var(--green)}
+.chip.down {background:var(--redpale);color:var(--red)}
+.chip.unk {background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.chip.split {background:var(--bluepale);color:var(--blue)}
+.dir small {display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.next {color:#324945;font-size:12.5px}
+.list {margin:0;padding:0;list-style:none}
+.list li {padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.list li:first-child {border-top:0;padding-top:0}
+.list b {font-size:14px}
+.list p {color:var(--muted);font-size:12.5px;margin-top:3px}
+.list .why {color:#324945}
+.excluded li b {color:var(--muted);font-weight:600}
+.refs {display:inline-flex;vertical-align:middle;gap:3px;flex-wrap:wrap;margin-left:4px}
+.refs a {text-decoration:none;padding:0 4px;background:var(--pale);border:1px solid #d0e1d8;
+  border-radius:3px;font:10px/1.4 ui-monospace,monospace;color:var(--green)}
+details.sources {margin:13px 0 0;font-size:13px}
+details.sources summary {cursor:pointer;color:var(--muted)}
+details.sources ol {margin:9px 0 0;padding-left:20px}
+details.sources li {padding:5px 0;border-top:1px solid var(--line)}
+details.sources b {font:11px ui-monospace,monospace;color:var(--green);margin-right:6px}
+details.sources p {color:var(--muted);font-size:12px;margin-top:2px}
+.empty {color:var(--muted);font-size:13px;padding-top:4px}
+@media (max-width:760px) {
+  .frame {width:min(100% - 32px,1080px)}
+  .timeline {display:block;font-size:13px}
+  .timeline thead {display:none}
+  .timeline tbody,.timeline tr,.timeline td {display:block;width:100%}
+  .timeline tr {padding:11px 0;border-top:1px solid var(--line)}
+  .timeline td {border:0;padding:2px 0}
+  .timeline td::before {content:attr(data-label) "：";color:var(--muted);font-size:11px}
+  .timeline th:nth-child(n) {width:auto}
+  .mast .frame {flex-wrap:wrap;padding-block:8px}
+}
+@media print {
+  body {background:#fff}
+  .news,.section {break-inside:auto}
+  .timeline tr {break-inside:avoid}
+  .mast {background:#122f2a}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="frame">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+  <strong>今日要闻时间表</strong><span class="version">briefing 1.0</span>
+  <time datetime="{{DATE}}">{{DATE}}</time>
+</div></header>
+
+<main class="frame">
+  <article class="news">
+    <p class="kicker">影响面广 · 方向未必可判 · 说人话</p>
+    <h1>{{SUMMARY_TITLE}}</h1>
+    <p class="summary">{{SUMMARY}}</p>
+    <p class="rule">本表不做利润传导评分：影响面足够广、时点足够近就上表；方向看不准就写「不确定」，不硬凑。每一条先用一句话说清「这事跟你有什么关系」，准确表述放在小字里。</p>
+    <p class="meta">{{META}}</p>
+  </article>
+
+  <section class="section" aria-labelledby="timeline-title">
+    <h2 id="timeline-title">时间轴<small>近{{PAST_DAYS}}天已发生 → 未来{{FUTURE_DAYS}}天已排期</small></h2>
+    {{TIMELINE}}
+  </section>
+
+  <section class="section" aria-labelledby="watch-title">
+    <h2 id="watch-title">待观察<small>还没定死，但值得提前知道</small></h2>
+    {{WATCH}}
+  </section>
+
+  <section class="section" aria-labelledby="excluded-title">
+    <h2 id="excluded-title">已排除<small>扫到了但没上表，附理由</small></h2>
+    {{EXCLUDED}}
+    {{SOURCES}}
+  </section>
+</main>
+</body>
+</html>

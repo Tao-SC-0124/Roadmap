@@ -2,9 +2,20 @@
 # 规则默认值不要随意改；这里只负责本机路径与按需配置。
 
 timezone: Asia/Shanghai
-# 按需推卡：不设固定时间；用户请求时跑一张，最多 1 张
+# 按需推卡：不设固定时间；每日 3 张由用户 8:30 在会话里说「跑」触发
 run_mode: on_demand
 cards_per_run: 1
+
+# 2026-12 起每日工作流：2 张 V3.0 + 1 张危机评估卡 = 3 张
+# 用户 8:30 在会话里说「跑」触发；无守护进程。
+daily_push_workflow:
+  v3_cards: 2
+  crisis_cards: 1
+  run_time: "08:30"
+  news_window_days: 3
+  crisis_lookback_days: 7
+# 可选工具，不再进入每日跑
+briefing_dir: briefing
 # 默认 V3.0；用户明确要求 V2.3 时才切到 skill/v2.3/
 default_skill: v3
 legacy_skill_dir: skill/v2.3
@@ -29,7 +40,7 @@ screening:
 no_new_policy: report  # 同日重复请求且无新增时：report 报「未检索到新的」；silence 只输出「暂无值得关注信息」
 anchor_profile: v2_3
 
-# 本工作区：daily push 的 HTML、推送文本、运行底稿、PDF 都在
+# 本工作区：每日跑的 HTML、推送文本、运行底稿、PDF 都在
 # 报告评审记录/YYYYMMDD/ 下完成
 output_dir: 正式卡
 pdf_output_dir: 待打印PDF

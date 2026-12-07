@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-07",
+  "headline": "示例：杀逻辑事件不能判机会",
+  "summary": "这个夹具故意把杀逻辑事件写成「机会」，渲染器必须非零退出。",
+  "lookbackDays": 7,
+  "triggerEvent": {
+    "text": "示例：某行业核心需求被政策永久禁止。",
+    "date": "2026-12-04",
+    "refs": ["s1"]
+  },
+  "crisisType": {
+    "primary": "杀逻辑",
+    "secondary": null,
+    "note": "示例：核心需求被永久禁止，属于杀逻辑。"
+  },
+  "pessimism": {
+    "level": 4,
+    "label": "悲观消化中",
+    "signals": [
+      {"name": "板块回撤", "value": "示例：近 10 日回撤约 20%", "reading": "消化中", "refs": ["s1"]}
+    ],
+    "note": "示例：跌得多不等于逻辑还在。"
+  },
+  "exposures": [
+    {"id": "E1", "chain": "需求被禁 → 收入归零 → 相关公司", "direction": "利空", "type": "直接受影响", "refs": ["s1"]}
+  ],
+  "opportunity": {
+    "logicIntact": false,
+    "viewCanChange": true,
+    "imagination": [
+      {"point": "示例：这是一个不该被判机会的夹具。", "refs": ["s1"]}
+    ],
+    "unfalsifiableWindow": "示例：没有不可证伪窗口。",
+    "catalysts": [
+      {"text": "示例：不应存在的催化剂。", "refs": ["s1"]}
+    ],
+    "falsifiers": [
+      {"text": "示例：需求永久消失本身就是证伪。", "refs": ["s1"]}
+    ]
+  },
+  "stocks": [
+    {
+      "name": "示例公司乙",
+      "code": "000001",
+      "business": "示例业务。",
+      "position": "示例位置。",
+      "resonant": "示例敞口。",
+      "parallel": "示例并行敞口。",
+      "exposureIds": ["E1"],
+      "refs": ["s1"],
+      "pitch": "示例：这个夹具不应该通过。",
+      "risk": "示例：逻辑已经破坏。"
+    }
+  ],
+  "verdict": "机会",
+  "positionNote": "示例：这个夹具必须失败。",
+  "reviewDate": "2027-01-31",
+  "sources": [
+    {"id": "s1", "title": "示例：杀逻辑事件", "publisher": "示例机构", "date": "2026-12-04", "detail": "字段示例，非真实来源"}
+  ],
+  "note": "必失败夹具：杀逻辑 + 机会。"
+}

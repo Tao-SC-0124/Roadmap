@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="industry-card-version" content="crisis-1.0">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>危机评估卡 · {{DATE}}</title>
+<style>
+:root {
+  color-scheme: light; --paper:#f6f7f3; --white:#fff; --ink:#19312e; --muted:#536763;
+  --line:#dce4de; --green:#185547; --pale:#e8f2ed; --amber:#794916; --gold:#fbefd8;
+  --red:#8c2f1f; --redpale:#fbece7; --blue:#1f4f6b; --bluepale:#e8f0f5;
+  --sans:"Inter","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC",SimSun,serif;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p {margin:0}
+a {color:var(--green);text-underline-offset:.18em}
+a:focus-visible, summary:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+.frame {width:min(100% - 64px,1080px);margin:auto}
+.mast {background:#122f2a;color:#f3f8f5}
+.mast .frame {min-height:56px;display:flex;align-items:center;gap:12px}
+.mark {display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid #85aa9c;border-radius:4px;color:#b5dfce}
+.mark svg {width:15px;height:15px}
+.mast strong {font-weight:650}
+.version {color:#a9cbbe;font:11px ui-monospace,monospace}
+.mast time {margin-left:auto;color:#b8d1c6;font:12px ui-monospace,monospace}
+main {padding:26px 0 40px}
+.news,.section {background:var(--white);border:1px solid var(--line);border-radius:11px}
+.news {border-top:4px solid var(--red);padding:22px 26px}
+.kicker {color:var(--red);font-size:12px;font-weight:700;letter-spacing:.04em}
+h1 {font:750 clamp(28px,4.2vw,42px)/1.18 var(--serif);letter-spacing:-.025em;margin:7px 0 10px;text-wrap:balance}
+.summary {max-width:70em;color:#405a53}
+.verdict-line {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.verdict {display:inline-block;border-radius:99px;padding:3px 12px;font-size:13px;font-weight:750;letter-spacing:.02em}
+.verdict.pass {background:var(--pale);color:var(--green);border:1px solid #cfe3d7}
+.verdict.watch {background:var(--gold);color:var(--amber);border:1px solid #e7d2a8}
+.verdict.avoid {background:var(--redpale);color:var(--red);border:1px solid #e6c4b8}
+.crisis-type {display:inline-block;background:var(--redpale);color:var(--red);border-radius:4px;padding:2px 8px;font-size:13px;font-weight:650}
+.crisis-type small {font-weight:500;color:var(--amber)}
+.meta {display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:12px;color:var(--muted)}
+.meta span {background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 9px}
+.section {margin-top:15px;padding:17px 22px}
+.section h2 {font-size:20px;line-height:1.35;margin-bottom:9px;letter-spacing:-.015em}
+.section h2 small {font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.section h3 {font-size:14px;margin:14px 0 4px;color:#324945}
+.trigger-text {font-size:16px;line-height:1.6;font-weight:600}
+.trigger-date {margin-top:5px;color:var(--muted);font:12px ui-monospace,monospace}
+.classify-line {margin-bottom:5px}
+.banner {margin-top:9px;background:var(--redpale);border-left:3px solid var(--red);padding:8px 11px;color:var(--red);font-size:13px}
+.gauge {display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:10px}
+.dots {display:inline-flex;gap:4px}
+.dot {width:13px;height:13px;border-radius:50%;background:var(--line);display:inline-block}
+.dot.on {background:var(--red)}
+.gauge b {font:700 16px ui-monospace,monospace}
+.gauge-label {color:var(--muted);font-size:13px}
+.signals,.exposures {border-collapse:collapse;text-align:left;width:100%;font-size:13px;table-layout:fixed}
+.signals th,.signals td,.exposures th,.exposures td {padding:8px 10px 8px 0;vertical-align:top;border-top:1px solid var(--line)}
+.signals thead th,.exposures thead th {color:var(--muted);font-size:12px;padding-block:5px;border-top:0}
+.signals th[scope="row"], .exposures th[scope="row"] {font-weight:600;width:38%}
+.exposure-id {width:8%;font:12px ui-monospace,monospace}
+.stock-exposures {font:12px ui-monospace,monospace;color:var(--muted);margin-top:2px}
+.reading {display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:11px;color:var(--muted)}
+.note {margin-top:10px;color:#405a53;font-size:13px}
+.chip {display:inline-block;border-radius:3px;padding:1px 6px;font-size:11px;font-weight:650;line-height:1.6;white-space:nowrap}
+.chip.up {background:var(--pale);color:var(--green)}
+.chip.down {background:var(--redpale);color:var(--red)}
+.chip.unk {background:var(--paper);color:var(--muted);border:1px solid var(--line)}
+.chip.split {background:var(--bluepale);color:var(--blue)}
+.bool-row {display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;margin-bottom:4px}
+.bool-row b {color:var(--muted);font-weight:600;margin-right:4px}
+.window {margin-top:10px;background:var(--bluepale);border-left:3px solid var(--blue);padding:8px 11px;font-size:13px;color:#234a60}
+.list {margin:5px 0 0;padding:0;list-style:none}
+.list li {padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.list li:first-child {border-top:0;padding-top:0}
+.list li small {display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.list.falsifiers li {color:#6b3327}
+.stock-list {display:grid;gap:10px}
+.stock {border:1px solid var(--line);border-radius:8px;padding:13px 15px;background:var(--white)}
+.stock header {display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:5px}
+.stock h3 {margin:0;font-size:16px}
+.code {font:12px ui-monospace,monospace;color:var(--muted)}
+.tag {background:var(--gold);color:var(--amber);border-radius:3px;padding:1px 6px;font-size:10px;font-weight:600}
+.field {font-size:13px;color:#324945;margin-top:3px}
+.field b, .pitch b, .risk b {color:var(--muted);font-weight:600;margin-right:5px}
+.pitch {font-size:13px;margin-top:6px}
+.risk {font-size:13px;color:#6b3327;margin-top:3px}
+.position {display:grid;gap:7px;font-size:13px}
+.review {color:var(--muted);font:12px ui-monospace,monospace}
+.refs {display:inline-flex;vertical-align:middle;gap:3px;flex-wrap:wrap;margin-left:4px}
+.refs a {text-decoration:none;padding:0 4px;background:var(--pale);border:1px solid #d0e1d8;border-radius:3px;font:10px/1.4 ui-monospace,monospace;color:var(--green)}
+details.sources {margin:13px 0 0;font-size:13px}
+details.sources summary {cursor:pointer;color:var(--muted)}
+details.sources ol {margin:9px 0 0;padding-left:20px}
+details.sources li {padding:5px 0;border-top:1px solid var(--line)}
+details.sources b {font:11px ui-monospace,monospace;color:var(--green);margin-right:6px}
+details.sources p {color:var(--muted);font-size:12px;margin-top:2px}
+.empty {color:var(--muted);font-size:13px;padding-top:4px}
+@media (max-width:760px) {
+  .frame {width:min(100% - 32px,1080px)}
+  .signals,.exposures {display:block;font-size:13px}
+  .signals thead,.exposures thead {display:none}
+  .signals tbody,.signals tr,.signals td,.signals th,
+  .exposures tbody,.exposures tr,.exposures td,.exposures th {display:block;width:100%}
+  .signals tr,.exposures tr {padding:9px 0;border-top:1px solid var(--line)}
+  .signals th,.signals td,.exposures th,.exposures td {border:0;padding:2px 0}
+  .signals td::before,.exposures td::before {content:attr(data-label) "：";color:var(--muted);font-size:11px}
+  .signals th[scope="row"],.exposures th[scope="row"] {width:auto;padding-top:0}
+  .mast .frame {flex-wrap:wrap;padding-block:8px}
+}
+@media print {
+  body {background:#fff}
+  .news,.section {break-inside:auto}
+  .signals tr,.exposures tr,.stock {break-inside:avoid}
+  .mast {background:#122f2a}
+}
+</style>
+</head>
+<body class="verdict-{{VERDICT_CLASS}}">
+<header class="mast"><div class="frame">
+  <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17v.5"/></svg></span>
+  <strong>危机评估卡</strong><span class="version">crisis 1.0</span>
+  <time datetime="{{DATE}}">{{DATE}}</time>
+</div></header>
+
+<main class="frame">
+  <article class="news">
+    <p class="kicker">最大利空 · 敞口评估 · 预期反转</p>
+    <h1>{{HEADLINE}}</h1>
+    <p class="summary">{{SUMMARY}}</p>
+    <p class="verdict-line">{{VERDICT}}<span class="crisis-type">{{CRISIS_TYPE}}</span></p>
+    <p class="meta">{{META}}</p>
+  </article>
+
+  <section class="section" aria-labelledby="trigger-title">
+    <h2 id="trigger-title">触发事件<small>本轮最大的利空</small></h2>
+    {{TRIGGER}}
+  </section>
+
+  <section class="section" aria-labelledby="classify-title">
+    <h2 id="classify-title">分类判断<small>先排除杀逻辑</small></h2>
+    {{CLASSIFY}}
+  </section>
+
+  <section class="section" aria-labelledby="pessimism-title" data-level="{{PESSIMISM_LEVEL}}">
+    <h2 id="pessimism-title">悲观消化度<small>0 = 未消化，5 = 已较充分</small></h2>
+    {{PESSIMISM_SIGNALS}}
+  </section>
+
+  <section class="section" aria-labelledby="exposures-title">
+    <h2 id="exposures-title">受影响敞口<small>事件 → 业务 → 公司</small></h2>
+    {{EXPOSURES}}
+  </section>
+
+  <section class="section" aria-labelledby="opportunity-title">
+    <h2 id="opportunity-title">机会评估<small>观点能否反转，想象空间，不可证伪窗口</small></h2>
+    {{OPPORTUNITY}}
+  </section>
+
+  <section class="section" aria-labelledby="stocks-title">
+    <h2 id="stocks-title">路演公司<small>按敞口建仓，不押个股</small></h2>
+    {{STOCKS}}
+  </section>
+
+  <section class="section" aria-labelledby="position-title">
+    <h2 id="position-title">仓位与复盘<small>定性，不写金额</small></h2>
+    <div class="position">
+      <p>{{POSITION_NOTE}}</p>
+      <p class="review">复核日：<time>{{REVIEW_DATE}}</time></p>
+    </div>
+    {{SOURCES}}
+  </section>
+</main>
+</body>
+</html>
